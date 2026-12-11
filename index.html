@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>META-Analyse – Rollen im Team</title>
+<meta name="claude:search" content="Interaktiver Persönlichkeits- und Teamrollen-Test (META-Analyse). Man bewertet sechs Zeilen mit je vier Aussagen mit 4, 3, 2, 1 und erhält ein Profil als Macher, Entwickler, Teamer oder Analytiker in einem Kompass-Diagramm. Enthält Stärkenliste von A bis Z und eine Teamauswertung mit Durchschnitts-Kompass.">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2430;--mute:#667085;--line:#e3e6eb;--acc:#1b6ea8;
+--M:#d9480f;--E:#7048e8;--T:#2f9e44;--A:#1971c2}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{padding:20px 16px 8px;max-width:980px;margin:auto}
+h1{margin:0;font-size:1.6rem}
+header p{margin:.3rem 0 0;color:var(--mute)}
+nav{max-width:980px;margin:12px auto 0;padding:0 16px;display:flex;gap:6px;flex-wrap:wrap}
+nav button{border:1px solid var(--line);background:#fff;padding:8px 14px;border-radius:999px;font:inherit;cursor:pointer}
+nav button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+main{max-width:980px;margin:12px auto 60px;padding:0 16px}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.hint{color:var(--mute);font-size:.92rem}
+.row{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px;background:#fff}
+.row.done{border-color:#8bd19b;background:#f6fcf7}
+.rowhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:600}
+.rowhead .st{font-weight:400;font-size:.85rem;color:var(--mute)}
+.stmts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.stmt{border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px;justify-content:space-between}
+.stmt p{margin:0;font-size:.93rem}
+.nums{display:flex;gap:4px}
+.nums button{flex:1;padding:7px 0;border:1px solid var(--line);background:#f9fafb;border-radius:8px;font:inherit;font-weight:600;cursor:pointer}
+.nums button:hover{background:#eef2f7}
+.nums button.sel{background:var(--acc);border-color:var(--acc);color:#fff}
+.nums button.used{opacity:.4}
+.scale{display:flex;gap:10px;flex-wrap:wrap;font-size:.85rem;color:var(--mute);margin-bottom:12px}
+.bar{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.btn{border:0;background:var(--acc);color:#fff;padding:10px 18px;border-radius:10px;font:inherit;font-weight:600;cursor:pointer}
+.btn.sec{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}.stmts{grid-template-columns:1fr 1fr}}
+.sums{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.sum{border-radius:10px;padding:10px;text-align:center;color:#fff}
+.sum b{display:block;font-size:1.6rem;line-height:1.1}
+.sum.M{background:var(--M)}.sum.E{background:var(--E)}.sum.T{background:var(--T)}.sum.A{background:var(--A)}
+.role{border-left:5px solid;padding:8px 12px;margin:8px 0;background:#fafbfc;border-radius:0 8px 8px 0}
+.role.M{border-color:var(--M)}.role.E{border-color:var(--E)}.role.T{border-color:var(--T)}.role.A{border-color:var(--A)}
+.role.top{background:#fff8e6}
+textarea,input[type=text]{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px}
+textarea{min-height:130px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 10px;font-size:.88rem;cursor:pointer}
+.chip:hover{background:#eef6fc}
+.letter{margin:10px 0 4px;font-weight:700;color:var(--acc)}
+table{border-collapse:collapse;width:100%}
+td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:middle}
+svg text{font-family:inherit}
+@media print{nav,.bar,.noprint{display:none!important}section{display:block!important}body{background:#fff}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+  <h1>META-Analyse – Rollen im Team</h1>
+  <p>Bewerte die Aussagen, erhalte dein persönliches Profil (Macher · Entwickler · Teamer · Analytiker) und sieh den Kompass deines Teams.</p>
+</header>
+<nav>
+  <button data-tab="test" class="on">1 · Test</button>
+  <button data-tab="result">2 · Mein Kompass</button>
+  <button data-tab="reflect">3 · Stärken &amp; Schwächen</button>
+  <button data-tab="team">4 · Team</button>
+</nav>
+<main>
+
+<section id="test" class="on">
+  <div class="card" style="background:#f0f7fd">
+    <b style="font-size:1.1rem">So funktioniert's</b>
+    <ol style="margin:.5rem 0 0;padding-left:1.2rem">
+      <li>Trag unten deinen <b>Namen</b> ein.</li>
+      <li>Vergib in jeder Zeile (A–F) die Zahlen <b>4, 3, 2, 1</b>, jede genau einmal. 4 = trifft genau zu, 1 = trifft eher weniger zu.</li>
+      <li>Klicke auf <b>Auswerten</b>. Du siehst deinen Kompass und dein Profil (Macher, Entwickler, Teamer oder Analytiker).</li>
+      <li>Klicke auf <b>Code kopieren</b> und schick den Code im Chat an die Person, die das Team auswertet.</li>
+      <li>Optional: Trag im Reiter „Stärken &amp; Schwächen“ deine Stärken und Schwächen ein.</li>
+    </ol>
+    <details style="margin-top:10px"><summary style="cursor:pointer;font-weight:600">Nur für die Person, die das Team auswertet</summary>
+      <ol style="margin:.4rem 0 0;padding-left:1.2rem">
+        <li>Öffne den Reiter <b>Team</b>.</li>
+        <li>Füge die Codes aller Teammitglieder ein, einer pro Zeile (mehrere auf einmal sind möglich).</li>
+        <li>Klicke auf <b>Zum Team hinzufügen</b>. Der Team-Kompass zeigt Stärken und Lücken des Teams.</li>
+      </ol>
+    </details>
+    <p class="hint" style="margin:10px 0 0">Tipp: Klappt das Kopieren nicht, wird der Code markiert. Dann mit Strg+C oder durch langes Drücken kopieren.</p>
+  </div>
+  <div class="card">
+    <b>So geht's:</b> Vergib in jeder Zeile (A–F) die Zahlen <b>4, 3, 2, 1</b> – jede genau einmal.
+    <div class="scale"><span><b>4</b> = trifft genau zu</span><span><b>1</b> = trifft eher weniger zu</span><span><b>2–3</b> = Zwischenstufen</span></div>
+    <input type="text" id="name" placeholder="Dein Name (für die Teamauswertung)">
+  </div>
+  <div id="rows"></div>
+  <div class="bar">
+    <span id="progress" class="hint"></span>
+    <span><button class="btn sec" id="reset">Zurücksetzen</button> <button class="btn" id="calc" disabled>Auswerten →</button></span>
+  </div>
+</section>
+
+<section id="result">
+  <div id="resultBody"></div>
+</section>
+
+<section id="reflect">
+  <div class="card">
+    <h3 style="margin-top:0">Reflektiere deine Stärken und Schwächen in der Arbeit mit Teams</h3>
+    <div class="grid2">
+      <div><b>Stärken</b><textarea id="strengths" placeholder="Meine Stärken im Team …"></textarea></div>
+      <div><b>Schwächen</b><textarea id="weaknesses" placeholder="Meine Schwächen im Team …"></textarea></div>
+    </div>
+    <p class="hint">Tipp: Klicke Wörter aus der Stärkenliste an, um sie bei „Stärken“ einzufügen.</p>
+    <div class="noprint"><button class="btn" id="saveRef">Speichern</button> <span id="savedMsg" class="hint"></span></div>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">Stärkenliste von A bis Z <span class="hint">(Caroline St. Ange)</span></h3>
+    <div id="strengthList"></div>
+  </div>
+</section>
+
+<section id="team">
+  <div id="teamBody"></div>
+</section>
+</main>
+
+<script>
+const ROWS=[
+ ["Ich ergreife gerne die Initiative.","Ich entwickle gerne neue Ideen.","Ich arbeite gerne mit anderen zusammen.","Ich gehe den Dingen gerne auf den Grund."],
+ ["Es ist mir wichtig, zügig das Ziel zu erreichen.","Es ist mir wichtig, neue Wege zu gehen.","Es ist mir wichtig, dass ein gutes Klima herrscht.","Es ist mir wichtig, dass gründlich gearbeitet wird."],
+ ["Es fällt mir leicht, Verantwortung zu übernehmen.","Es fällt mir leicht, Vorschläge zu entwickeln.","Es fällt mir leicht, auch mal nachzugeben.","Es fällt mir leicht, Sachverhalte objektiv zu beurteilen."],
+ ["Auf andere wirke ich manchmal vermutlich dominant.","Auf andere wirke ich manchmal vermutlich zu unruhig.","Auf andere wirke ich manchmal vermutlich zu zurückhaltend.","Auf andere wirke ich manchmal vermutlich zu gewissenhaft."],
+ ["Rumtrödelei mag ich nicht.","Routine mag ich nicht.","Diskussionen mag ich nicht.","Hetze mag ich nicht."],
+ ["Ich achte auf den Fortschritt im Team.","Ich achte auf die Vielfalt im Team.","Ich achte auf die Stimmung im Team.","Ich achte auf Sorgfalt im Team."]
+];
+const KEYS=["M","E","T","A"];
+const ROLES={
+ M:{n:"Macher",c:"#d9480f",t:"ergreifen gerne die Initiative und wirken deshalb manchmal dominant. Macher achten auf den Fortschritt im Team und übernehmen Verantwortung. Sie sind ergebnis- und zielorientiert und mögen es nicht, wenn getrödelt und gefaulenzt wird."},
+ E:{n:"Entwickler",c:"#7048e8",t:"entwickeln gerne neue Ideen und sind bereit, neue Wege zu gehen. Es fällt ihnen leicht, Vorschläge zu entwickeln, und sie wirken deshalb manchmal etwas unruhig auf andere. Routine und Langeweile mögen sie nicht. Sie sind kreativ und achten auf die Vielfalt im Team."},
+ T:{n:"Teamer",c:"#2f9e44",t:"arbeiten gerne mit anderen zusammen und sind kompromissbereit. Es ist ihnen wichtig, dass ein gutes Teamklima herrscht, weshalb sie Auseinandersetzungen und Diskussionen eher meiden. Auf andere wirken sie manchmal etwas zurückhaltend."},
+ A:{n:"Analytiker",c:"#1971c2",t:"arbeiten gründlich und organisiert und erwarten, dass auch andere sorgfältig arbeiten, weshalb sie Unklarheiten und Hetze nicht mögen. Sie sind gewissenhaft und versuchen, Dinge objektiv zu bewerten."}
+};
+// Richtung der Achsen im Kompass (dx,dy), y nach unten
+const DIR={M:[-1,-1],E:[1,-1],A:[-1,1],T:[1,1]};
+const STRENGTHS="Ausgeglichen,achtsam,aufgeschlossen,ausdauernd,aufrichtig,abenteuerlustig,aufmerksam,aufgeweckt,anpassungsfähig|Bodenständig,bezaubernd,bewusst,bestimmt,beständig,bescheiden,belastbar,behutsam,beherrscht,beharrlich,begeisterungsfähig|Charmant,charismatisch,cool,clever|Diszipliniert,durchsetzungsstark,Durchhaltevermögen|Ehrlich,empfindsam,effizient,energiegeladen,einfallsreich,elegant,einfühlsam,engagiert,eigenständig,erfinderisch,entspannt,ernsthaft,ermutigend,experimentierfreudig|Feinfühlig,freidenkend,freimütig,fürsorglich,flexibel,feinsinnig,fair,fröhlich,furchtlos|Gütig,großzügig,gründlich,gesellig,geschickt,gerecht,geradlinig,gelassen,geistreich,geheimnisvoll,gefühlvoll,geduldig,gebildet,gastfreundlich|Heiter,hingebungsvoll,herzlich,humorvoll,hilfsbereit|Intuitiv,innovativ,ideenreich,intensiv,inspirierend,intellektuell,initiativ|Kontaktfreudig,kraftvoll,kreativ,kommunikativ,klar,klug,kämpferisch,kritisch,konsequent|Lebhaft,leidenschaftlich,liebevoll,locker,leichtfüßig,lebensfroh,loyal,lernbereit|Musikalisch,mutig,motivierend,mitfühlend|Natürlich,nachsichtig,nachdenklich,naturverbunden|Offenherzig,optimistisch,ordentlich,offen,Organisationsgeschick|Präzise,pragmatisch,pfiffig,pflichtbewusst,phantasievoll|Quirlig|Risikofreudig,realistisch,reaktionsschnell,raffiniert,reflektiert,reif,ruhig,rücksichtsvoll|Sanftmütig,sachlich,selbstständig,selbstlos,schnell,schlagfertig,souverän,sportlich,spontan,sorgsam,sozialkompetent,sprachbegabt,stilsicher,stark|Tolerant,tiefgründig,tatkräftig,taktvoll,temperamentvoll,teamfähig|Unbeschwert,umgänglich,umsichtig,unkonventionell,uneigennützig,unterhaltsam,unerschrocken,unkompliziert,unparteiisch|Verantwortungsbewusst,verlässlich,verbindlich,verständnisvoll,vertrauenswürdig,vorausschauend|Wissbegierig,witzig,wohlwollend,weise,wagemutig,willensstark,warmherzig,weitsichtig,widerstandsfähig,weltoffen|Zielstrebig,zupackend,zuvorkommend,zuverlässig,zärtlich,zäh,zuversichtlich";
+
+const $=s=>document.querySelector(s);
+function sure(btn,txt){if(btn.dataset.arm){return true}const o=btn.textContent;btn.dataset.arm=1;btn.textContent=txt;setTimeout(()=>{delete btn.dataset.arm;btn.textContent=o},3000);return false}
+const LS="meta-analyse-v1";
+let state=load();
+function load(){try{return Object.assign({name:"",ans:ROWS.map(()=>[0,0,0,0]),strengths:"",weaknesses:"",team:[]},JSON.parse(localStorage.getItem(LS))||{})}catch(e){return{name:"",ans:ROWS.map(()=>[0,0,0,0]),strengths:"",weaknesses:"",team:[]}}}
+function save(){localStorage.setItem(LS,JSON.stringify(state))}
+
+
+// ---- Code-Austausch ----
+function enc(p){return btoa(unescape(encodeURIComponent(JSON.stringify([p.name,p.sums.M,p.sums.E,p.sums.T,p.sums.A]))))}
+function dec(c){
+  try{
+    const a=JSON.parse(decodeURIComponent(escape(atob(c.trim().replace(/^META1:/,"")))));
+    const[n,M,E,T,A]=a;const v=[M,E,T,A];
+    if(typeof n!=="string"||v.some(x=>!Number.isInteger(x)||x<6||x>24)||M+E+T+A!==60)return null;
+    return{name:n.slice(0,40),sums:{M,E,T,A}};
+  }catch(e){return null}
+}
+function myPerson(){return{name:(state.name||"").trim()||"Ohne Namen",sums:sums()}}
+function resultText(p){return "META-Analyse – "+p.name+"\nMacher (M): "+p.sums.M+"\nEntwickler (E): "+p.sums.E+"\nTeamer (T): "+p.sums.T+"\nAnalytiker (A): "+p.sums.A+"\n\nCode für die Teamauswertung:\n"+enc(p)}
+function copyOut(text,msgEl){
+  const box=msgEl.parentElement.querySelector(".outbox");box.style.display="block";box.value=text;box.focus();box.select();
+  const ok=()=>msgEl.textContent="✓ kopiert – jetzt im Chat einfügen";
+  const fail=()=>msgEl.textContent="Text ist markiert – bitte mit Strg+C kopieren";
+  try{navigator.clipboard.writeText(text).then(ok,fail)}catch(e){fail()}
+}
+function importCodes(text){
+  const parts=text.split(/\s+/).filter(x=>x.length>12);
+  let added=0,bad=0;
+  parts.forEach(c=>{const p=dec(c);if(!p){bad++;return}
+    const k=state.team.findIndex(x=>x.name===p.name);if(k>=0)state.team[k]=p;else state.team.push(p);added++});
+  save();return{added,bad};
+}
+
+// Tabs
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>show(b.dataset.tab));
+function show(t){
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
+  document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===t));
+  if(t==="result")renderResult(); if(t==="team")renderTeam();
+  window.scrollTo(0,0);
+}
+
+// Test
+const rowDone=i=>state.ans[i].every(v=>v>0);
+function renderRows(){
+  const box=$("#rows");box.innerHTML="";
+  ROWS.forEach((r,i)=>{
+    const d=document.createElement("div");d.className="row"+(rowDone(i)?" done":"");
+    const used=state.ans[i].filter(v=>v);
+    d.innerHTML=`<div class="rowhead"><span>Zeile ${"ABCDEF"[i]}</span><span class="st">${rowDone(i)?"✓ vollständig":used.length+"/4 vergeben"}</span></div><div class="stmts"></div>`;
+    const st=d.querySelector(".stmts");
+    r.forEach((txt,j)=>{
+      const s=document.createElement("div");s.className="stmt";
+      s.innerHTML=`<p>${txt}</p><div class="nums"></div>`;
+      const n=s.querySelector(".nums");
+      [1,2,3,4].forEach(v=>{
+        const b=document.createElement("button");b.textContent=v;
+        if(state.ans[i][j]===v)b.className="sel";
+        else if(state.ans[i].includes(v))b.className="used";
+        b.onclick=()=>setAns(i,j,v);
+        n.appendChild(b);
+      });
+      st.appendChild(s);
+    });
+    box.appendChild(d);
+  });
+  const done=ROWS.filter((_,i)=>rowDone(i)).length;
+  $("#progress").textContent=`${done} von 6 Zeilen fertig`;
+  $("#calc").disabled=done<6;
+  $("#name").value=state.name||"";
+}
+function setAns(i,j,v){
+  const a=state.ans[i];
+  if(a[j]===v){a[j]=0}            // erneut klicken = entfernen
+  else{
+    const other=a.indexOf(v);
+    if(other>=0)a[other]=a[j];    // tauschen (oder freigeben)
+    a[j]=v;
+  }
+  save();renderRows();
+}
+$("#name").oninput=e=>{state.name=e.target.value;save()};
+$("#reset").onclick=()=>{if(sure($("#reset"),"Wirklich löschen?")){state.ans=ROWS.map(()=>[0,0,0,0]);save();renderRows()}};
+$("#calc").onclick=()=>{
+  // Person im Team speichern/aktualisieren
+  const nm=(state.name||"").trim()||"Ohne Namen";
+  const p={name:nm,sums:sums()};
+  const k=state.team.findIndex(x=>x.name===nm);
+  if(k>=0)state.team[k]=p;else state.team.push(p);
+  save();show("result");
+};
+function sums(){return KEYS.reduce((o,k,j)=>(o[k]=state.ans.reduce((s,r)=>s+r[j],0),o),{})}
+
+// Kompass-SVG
+const CX=300,CY=300,PER=10; // 10px pro Punkt entlang der Diagonale
+function pt(k,v){const[dx,dy]=DIR[k];const d=v*PER/Math.SQRT2;return[CX+dx*d,CY+dy*d]}
+function compass(people,opts={}){
+  let s=`<svg viewBox="0 0 600 600" width="100%" role="img" aria-label="META-Kompass">`;
+  s+=`<rect x="1" y="1" width="598" height="598" rx="14" fill="#fff" stroke="#d0d5dd"/>`;
+  // Achsen
+  s+=`<g stroke="#344054" stroke-width="1.5"><line x1="40" y1="300" x2="560" y2="300"/><line x1="300" y1="45" x2="300" y2="555"/></g>`;
+  s+=`<g fill="#344054" font-size="13" text-anchor="middle"><text x="300" y="30" font-weight="600">Veränderung</text><text x="300" y="578" font-weight="600">Kontinuität</text>
+  <text x="95" y="292">Aufgabenorientierung</text><text x="505" y="292">Beziehungsorientierung</text></g>`;
+  // Diagonalen mit Ringen
+  KEYS.forEach(k=>{
+    const c=ROLES[k].c;
+    const[ex,ey]=pt(k,24);
+    s+=`<line x1="${CX}" y1="${CY}" x2="${ex}" y2="${ey}" stroke="${c}" stroke-opacity=".25" stroke-width="2"/>`;
+    for(let v=1;v<=24;v++){
+      const[x,y]=pt(k,v);const big=v%5===0;
+      s+=`<circle cx="${x}" cy="${y}" r="${big?4.5:2.5}" fill="${big?c:'#fff'}" fill-opacity="${big?.35:1}" stroke="${c}" stroke-opacity=".5"/>`;
+      if(big){const[lx,ly]=pt(k,v);s+=`<text x="${lx+(DIR[k][0]>0?-14:14)}" y="${ly+(DIR[k][1]>0?-9:16)}" font-size="11" fill="#667085" text-anchor="middle">${v}</text>`}
+    }
+  });
+  // Ecken-Beschriftung
+  const lab=(x,y,k,anchor)=>`<text x="${x}" y="${y}" font-size="17" font-weight="700" fill="${ROLES[k].c}" text-anchor="${anchor}">${ROLES[k].n}</text>`;
+  s+=lab(18,64,"M","start")+lab(582,64,"E","end")+lab(18,545,"A","start")+lab(582,545,"T","end");
+  // Personen
+  people.forEach(p=>{
+    const col=p.color||"#111";
+    const pts=KEYS.map(k=>pt(k,Math.min(24,p.sums[k])));
+    // Reihenfolge M,E,T,A -> Polygon im Uhrzeigersinn: M,E,T,A
+    s+=`<polygon points="${pts.map(q=>q.join(",")).join(" ")}" fill="${col}" fill-opacity="${p.fill??.12}" stroke="${col}" stroke-width="${p.w||2}" ${p.dash?'stroke-dasharray="6 4"':''}/>`;
+    KEYS.forEach((k,i)=>{s+=`<circle cx="${pts[i][0]}" cy="${pts[i][1]}" r="${p.r||7}" fill="${col}" stroke="#fff" stroke-width="2"/>`;
+      if(opts.values)s+=`<text x="${pts[i][0]+(DIR[k][0]*18)}" y="${pts[i][1]+(DIR[k][1]*14)+4}" font-size="13" font-weight="700" text-anchor="middle" fill="${col}">${p.sums[k]}</text>`});
+  });
+  return s+`</svg>`;
+}
+const ready=()=>rowDone(0)&&state.ans.every((_,i)=>rowDone(i));
+
+function renderResult(){
+  const b=$("#resultBody");
+  if(!ready()){b.innerHTML=`<div class="card">Bitte zuerst den Test vollständig ausfüllen. <button class="btn" onclick="show('test')">Zum Test</button></div>`;return}
+  const S=sums();const max=Math.max(...KEYS.map(k=>S[k]));
+  const top=KEYS.filter(k=>S[k]===max);
+  const sorted=[...KEYS].sort((a,b)=>S[b]-S[a]);
+  b.innerHTML=`<div class="card"><h2 style="margin:0 0 4px">${state.name?state.name+" – ":""}dein META-Profil</h2>
+   <p class="hint" style="margin-top:0">Hauptprofil: <b>${top.map(k=>ROLES[k].n).join(" & ")}</b></p>
+   <div class="grid2"><div>${compass([{sums:S,color:"#1d2430"}],{values:true})}</div>
+   <div><div class="sums">${KEYS.map(k=>`<div class="sum ${k}"><b>${S[k]}</b>${k} · ${ROLES[k].n}</div>`).join("")}</div>
+   ${sorted.map(k=>`<div class="role ${k} ${S[k]===max?'top':''}"><b>${ROLES[k].n}</b> (${S[k]}) ${S[k]===max?"⭐":""}<br><span class="hint" style="color:#475467">${ROLES[k].n} ${ROLES[k].t}</span></div>`).join("")}
+   </div></div>
+   <p class="hint">Die Summen (je Zeile 4+3+2+1, insgesamt 60 Punkte) werden entlang der vier Diagonalen eingetragen. Je weiter außen ein Punkt liegt, desto stärker ist das Profil ausgeprägt.</p>
+   <div class="noprint"><button class="btn" onclick="show('reflect')">Weiter: Stärken &amp; Schwächen →</button></div>
+   <div class="card noprint" style="margin:14px 0 0;background:#f0f7fd"><b>Ergebnis ans Team schicken</b><p class="hint" style="margin:.2rem 0 8px">Kopiere deinen Code und schick ihn der Person, die das Team auswertet.</p>
+   <button class="btn" id="cpCode">Code kopieren</button> <button class="btn sec" id="cpText">Ergebnisse als Text kopieren</button> <span class="hint" id="cpMsg"></span>
+   <textarea class="outbox" readonly style="display:none;min-height:110px;margin-top:8px"></textarea></div></div>`;
+  $("#cpCode").onclick=()=>copyOut(enc(myPerson()),$("#cpMsg"));
+  $("#cpText").onclick=()=>copyOut(resultText(myPerson()),$("#cpMsg"));
+}
+
+// Reflexion
+function renderReflect(){
+  $("#strengths").value=state.strengths;$("#weaknesses").value=state.weaknesses;
+  $("#strengthList").innerHTML=STRENGTHS.split("|").map(g=>{const w=g.split(",");return `<div class="letter">${w[0][0].toUpperCase()}</div><div class="chips">${w.map(x=>`<span class="chip">${x}</span>`).join("")}</div>`}).join("");
+  document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{
+    const t=$("#strengths");t.value=(t.value.trim()?t.value.trim()+", ":"")+c.textContent;});
+}
+$("#saveRef").onclick=()=>{state.strengths=$("#strengths").value;state.weaknesses=$("#weaknesses").value;save();$("#savedMsg").textContent="✓ gespeichert"; setTimeout(()=>$("#savedMsg").textContent="",2000)};
+
+// Team
+const COLORS=["#e8590c","#1c7ed6","#2f9e44","#9c36b5","#d6336c","#0c8599","#f08c00","#5c940d","#495057","#c92a2a"];
+function renderTeam(){
+  const b=$("#teamBody");const T=state.team;
+  const IMP=`<div class="card noprint"><b>Codes von Teammitgliedern einfügen</b><p class="hint" style="margin:.2rem 0 8px">Mehrere Codes gehen auf einmal (einer pro Zeile).</p><textarea id="impText" placeholder="Codes hier einfügen (einer pro Zeile)" style="min-height:80px"></textarea><div style="margin-top:8px"><button class="btn" id="impBtn">Zum Team hinzufügen</button> <span class="hint" id="impMsg"></span></div></div>`;
+  const wire=()=>{const bt=$("#impBtn");bt.onclick=()=>{const r=importCodes($("#impText").value);if(!r.added&&!r.bad){$("#impMsg").textContent="Bitte erst Codes einfügen.";return}renderTeam();const m=$("#impMsg");m.textContent=r.added+" hinzugefügt"+(r.bad?", "+r.bad+" ungültig":"")}};
+  if(!T.length){b.innerHTML=`<div class="card">Noch niemand im Team. Fülle den Test aus und klicke „Auswerten“ – jede Person wird hier gesammelt. Mehrere Personen können den Test nacheinander auf diesem Gerät ausfüllen.</div>${IMP}`;wire();return}
+  const avg=KEYS.reduce((o,k)=>(o[k]=+(T.reduce((s,p)=>s+p.sums[k],0)/T.length).toFixed(1),o),{});
+  const ppl=T.map((p,i)=>({...p,color:COLORS[i%COLORS.length],fill:.04,w:1.5,r:5}));
+  const teamLine={sums:avg,color:"#000",fill:.14,w:3,r:8,dash:true};
+  const lo=Math.min(...KEYS.map(k=>avg[k])),hi=Math.max(...KEYS.map(k=>avg[k]));
+  const weak=KEYS.filter(k=>avg[k]===lo),strong=KEYS.filter(k=>avg[k]===hi);
+  const mains=k=>T.filter(p=>Math.max(...KEYS.map(x=>p.sums[x]))===p.sums[k]).length;
+  b.innerHTML=`<div class="card"><h2 style="margin:0 0 6px">Team-Kompass (${T.length} ${T.length===1?"Person":"Personen"})</h2>
+  <div class="grid2"><div>${compass([...ppl,teamLine])}<p class="hint">Gestrichelte schwarze Linie = Teamdurchschnitt.</p></div>
+  <div>
+   <table><thead><tr><th>Name</th><th>M</th><th>E</th><th>T</th><th>A</th><th class="noprint"></th></tr></thead><tbody>
+   ${T.map((p,i)=>`<tr><td><span class="dot" style="background:${COLORS[i%COLORS.length]}"></span>${p.name.replace(/</g,"&lt;")}</td>${KEYS.map(k=>`<td>${p.sums[k]}</td>`).join("")}<td class="noprint"><a href="#" data-del="${i}" style="color:#c92a2a">entfernen</a></td></tr>`).join("")}
+   <tr style="font-weight:700"><td>Ø Team</td>${KEYS.map(k=>`<td>${avg[k]}</td>`).join("")}<td class="noprint"></td></tr>
+   <tr class="hint"><td>Hauptprofil bei</td>${KEYS.map(k=>`<td>${mains(k)}×</td>`).join("")}<td class="noprint"></td></tr></tbody></table>
+   <div class="role ${strong[0]}" style="margin-top:12px"><b>Stärke des Teams:</b> ${strong.map(k=>ROLES[k].n).join(", ")}<br><span class="hint">Hier ist das Team am stärksten aufgestellt.</span></div>
+   <div class="role ${weak[0]}"><b>Mögliche Schwäche:</b> ${weak.map(k=>ROLES[k].n).join(", ")}<br><span class="hint">Diese Sichtweise ist im Team am schwächsten vertreten – überlegt, wie ihr sie bewusst einbringt (z. B. feste Aufgaben, Checklisten, Rollen verteilen).</span></div>
+   ${KEYS.filter(k=>mains(k)===0).length?`<p class="hint">Kein Teammitglied hat ein Hauptprofil als: <b>${KEYS.filter(k=>mains(k)===0).map(k=>ROLES[k].n).join(", ")}</b> – dieser Bereich fehlt evtl. ganz.</p>`:""}
+  </div></div>
+  <div class="noprint"><button class="btn sec" id="clearTeam">Team leeren</button></div></div>`;
+  b.insertAdjacentHTML("beforeend",IMP);wire();
+  b.querySelectorAll("[data-del]").forEach(a=>a.onclick=e=>{e.preventDefault();state.team.splice(+a.dataset.del,1);save();renderTeam()});
+  $("#clearTeam").onclick=()=>{if(sure($("#clearTeam"),"Wirklich leeren?")){state.team=[];save();renderTeam()}};
+}
+
+renderRows();renderReflect();
+</script>
+</body>
+</html>
